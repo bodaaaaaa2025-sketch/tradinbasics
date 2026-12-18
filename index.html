@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRADING BASICS | تعلّم التداول من الصفر حتى الاحتراف</title>
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050814',
+                            900: '#0a0f1f',
+                            800: '#11182c',
+                            700: '#1a233d',
+                        },
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050814;
+            color: #f8fafc;
+        }
+        /* تحسين شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a233d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        .glass-card {
+            background: rgba(17, 24, 44, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.15);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
+
+    <!-- ==================== شريط التنقل (Header) ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 glass-card border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-400/30 border border-sky-300/30 group-hover:scale-105 transition">
+                        <svg class="w-6 h-6 text-white drop-shadow-[0_0_8px_rgba(56,189,248,0.6)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight text-white" dir="ltr">TRADING <span class="text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)]">BASICS</span></span>
+                        <span class="text-[11px] text-slate-400 -mt-1 font-medium">منصة تعليمية متكاملة</span>
+                    </div>
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+                    <a href="#hero" class="hover:text-emerald-400 transition">الرئيسية</a>
+                    <a href="#curriculum" class="hover:text-emerald-400 transition">المحاضرات</a>
+                    <a href="#live-market" class="hover:text-emerald-400 transition">السوق المباشر</a>
+                    <a href="#faq" class="hover:text-emerald-400 transition">الأسئلة الشائعة</a>
+                </nav>
+
+                <!-- زر CTA وزر قائمة الموبايل -->
+                <div class="flex items-center gap-3">
+                    <!-- حاوية حالة العضو (يتم تحديثها ديناميكياً عبر JS) -->
+                    <div id="auth-navbar-area" class="hidden sm:flex items-center gap-2">
+                        <button onclick="openAuthModal('login')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-l from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition transform hover:-translate-y-0.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            تسجيل الدخول للأعضاء
+                        </button>
+                    </div>
+                    <button id="mobile-menu-btn" aria-label="فتح القائمة" class="md:hidden p-2.5 rounded-xl bg-navy-800 text-slate-200 hover:text-emerald-400 border border-white/10">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-white/5 px-4 pt-2 pb-5 space-y-2">
+            <a href="#hero" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-emerald-400 font-semibold">الرئيسية</a>
+            <a href="#curriculum" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-emerald-400 font-semibold">المحاضرات</a>
+            <a href="#live-market" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-emerald-400 font-semibold">السوق المباشر</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-emerald-400 font-semibold">الأسئلة الشائعة</a>
+            <div id="auth-mobile-area" class="pt-2"></div>
+        </div>
+    </header>
+
+    <!-- ==================== شريط الأسعار المباشر (TradingView Ticker) ==================== -->
+    <div class="pt-20 bg-navy-950 border-b border-white/5">
+        <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+            {
+                "symbols": [
+                    { "proName": "FX:EURUSD", "title": "اليورو / دولار" },
+                    { "proName": "OANDA:XAUUSD", "title": "الذهب" },
+                    { "proName": "BITSTAMP:BTCUSD", "title": "بيتكوين" },
+                    { "proName": "FX:GBPUSD", "title": "الباوند / دولار" },
+                    { "proName": "NASDAQ:NDX", "title": "ناسداك 100" },
+                    { "proName": "BITSTAMP:ETHUSD", "title": "إيثيريوم" }
+                ],
+                "showSymbolLogo": true,
+                "isTransparent": true,
+                "displayMode": "adaptive",
+                "colorTheme": "dark",
+                "locale": "ar_AE"
+            }
+            </script>
+        </div>
+    </div>
+
+    <!-- ==================== القسم الرئيسي (Hero Section) ==================== -->
+    <section id="hero" class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+        <!-- خلفيات ضوئية جمالية -->
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- شارة ترحيبية -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-bold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    منهج عملي مبسّط للمبتدئين والمحترفين
+                </div>
+
+                <!-- العنوان الرئيسي -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight sm:leading-tight lg:leading-tight mb-6">
+                    تعلّم التداول من
+                    <span class="bg-gradient-to-l from-emerald-400 to-teal-300 bg-clip-text text-transparent">الصفر</span>
+                    حتى
+                    <span class="bg-gradient-to-l from-gold-400 to-amber-300 bg-clip-text text-transparent">الاحتراف</span>
+                </h1>
+
+                <!-- الوصف -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
+                    رحلتك التعليمية الكاملة لفهم أسواق المال، التحليل الفني، وإدارة المخاطر من خلال محاضرات مرتبة وواضحة مع تطبيق عملي مباشر على الشارت.
+                </p>
+
+                <!-- أزرار الإجراء -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="#curriculum" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-extrabold text-base shadow-xl shadow-emerald-500/20 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        تصفح المحاضرات
+                    </a>
+                    <a href="#live-market" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card hover:border-gold-400/50 text-white font-bold text-base transition flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        استكشف السوق المباشر
+                    </a>
+                </div>
+
+                <!-- بطاقات الإحصائيات -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
+                    <div class="glass-card rounded-2xl p-6 text-center hover:border-emerald-500/40 transition">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mb-1">+12 محاضرة</h3>
+                        <p class="text-sm text-slate-400">مرتبة من الأساسيات للاحتراف</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 text-center hover:border-gold-400/40 transition">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mb-1">تطبيق عملي 100%</h3>
+                        <p class="text-sm text-slate-400">أمثلة حية على الرسوم البيانية</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 text-center hover:border-emerald-500/40 transition">
+                        <div class="w-12 h-12 rounded-xl bg-teal-500/15 text-teal-300 flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mb-1">محتوى احترافي</h3>
+                        <p class="text-sm text-slate-400">دخول مخصص للأعضاء المعتمدين</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم نظام المحاضرات (Curriculum System) ==================== -->
+    <section id="curriculum" class="py-16 sm:py-24 bg-navy-900/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- عنوان القسم -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-emerald-400 text-sm font-bold tracking-wide">المنهج التعليمي الكامل</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">نظام المحاضرات التدريبية</h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl">ابدأ بالترتيب من المستوى الأول، وعند الانتهاء من كل محاضرة قم بتحديدها كمكتملة لتتابع نسبة تقدمك.</p>
+                </div>
+
+                <!-- بطاقة شريط التقدم (Progress Tracker) -->
+                <div class="glass-card rounded-2xl p-5 w-full lg:w-96 glow-emerald">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-bold text-white">نسبة إنجازك في الدورة</span>
+                        <span id="progress-text" class="text-sm font-extrabold text-emerald-400">0% (0 / 12)</span>
+                    </div>
+                    <div class="w-full h-3 bg-navy-950 rounded-full overflow-hidden border border-white/5">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-teal-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="text-xs text-slate-400">يتم حفظ تقدمك تلقائياً</span>
+                        <button id="reset-progress-btn" class="text-xs text-slate-400 hover:text-rose-400 underline transition">إعادة ضبط التقدم</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار تصفية المستويات -->
+            <div class="flex flex-wrap gap-2 sm:gap-3 mb-10">
+                <button data-level="all" class="level-tab active px-5 py-2.5 rounded-xl text-sm font-bold transition bg-emerald-500 text-navy-950 shadow-lg shadow-emerald-500/20">
+                    جميع المستويات (12)
+                </button>
+                <button data-level="1" class="level-tab px-5 py-2.5 rounded-xl text-sm font-bold transition glass-card text-slate-300 hover:text-white">
+                    المستوى الأول: الأساسيات (4)
+                </button>
+                <button data-level="2" class="level-tab px-5 py-2.5 rounded-xl text-sm font-bold transition glass-card text-slate-300 hover:text-white">
+                    المستوى الثاني: التحليل الفني (4)
+                </button>
+                <button data-level="3" class="level-tab px-5 py-2.5 rounded-xl text-sm font-bold transition glass-card text-slate-300 hover:text-white">
+                    المستوى الثالث: إدارة المخاطر (4)
+                </button>
+            </div>
+
+            <!-- شبكة المحاضرات (يتم بناؤها ديناميكياً عبر JavaScript) -->
+            <div id="lectures-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم السوق المباشر (Live Market / TradingView) ==================== -->
+    <section id="live-market" class="py-16 sm:py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                <div>
+                    <span class="text-gold-400 text-sm font-bold">بيانات حية من الأسواق العالمية</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">السوق المباشر والشارت التفاعلي</h2>
+                    <p class="text-slate-400 mt-2">طبّق ما تتعلمه في المحاضرات مباشرة على الرسم البياني الحي. اختر الأصل المالي لعرض تحليله.</p>
+                </div>
+
+                <!-- أزرار التبديل بين الأزواج -->
+                <div class="flex flex-wrap gap-2">
+                    <button data-symbol="OANDA:XAUUSD" class="symbol-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-gold-500 text-navy-950 transition">الذهب (XAUUSD)</button>
+                    <button data-symbol="FX:EURUSD" class="symbol-btn px-4 py-2.5 rounded-xl text-sm font-bold glass-card text-slate-300 hover:text-white transition">اليورو / دولار</button>
+                    <button data-symbol="BITSTAMP:BTCUSD" class="symbol-btn px-4 py-2.5 rounded-xl text-sm font-bold glass-card text-slate-300 hover:text-white transition">بيتكوين (BTC)</button>
+                    <button data-symbol="FX:GBPUSD" class="symbol-btn px-4 py-2.5 rounded-xl text-sm font-bold glass-card text-slate-300 hover:text-white transition">الباوند / دولار</button>
+                    <button data-symbol="NASDAQ:NDX" class="symbol-btn px-4 py-2.5 rounded-xl text-sm font-bold glass-card text-slate-300 hover:text-white transition">ناسداك 100</button>
+                </div>
+            </div>
+
+            <!-- حاوية شارت TradingView -->
+            <div class="glass-card rounded-3xl p-2 sm:p-4 border border-white/10 shadow-2xl overflow-hidden">
+                <div id="tv_chart_container" class="w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم الأسئلة الشائعة (FAQ) ==================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-navy-900/50 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-emerald-400 text-sm font-bold">إجابات واضحة</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">الأسئلة الشائعة</h2>
+                <p class="text-slate-400 mt-2">كل ما تحتاج معرفته قبل البدء في رحلتك التعليمية في عالم التداول.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- سؤال 1 -->
+                <div class="accordion-item glass-card rounded-2xl overflow-hidden">
+                    <button class="accordion-trigger w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-white/[0.02] transition">
+                        <span class="font-bold text-white text-base sm:text-lg">هل أحتاج إلى خبرة سابقة لبدء التعلم في TRADING BASICS؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-emerald-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-slate-300 pb-5 leading-relaxed">لا على الإطلاق. صُمم المستوى الأول خصيصاً للمبتدئين من الصفر لشرح جميع المصطلحات الأساسية وكيفية عمل السوق ومنصات التداول بأسلوب مبسط وعملي.</p>
+                    </div>
+                </div>
+
+                <!-- سؤال 2 -->
+                <div class="accordion-item glass-card rounded-2xl overflow-hidden">
+                    <button class="accordion-trigger w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-white/[0.02] transition">
+                        <span class="font-bold text-white text-base sm:text-lg">كم أحتاج من الوقت لإنهاء المحاضرات؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-emerald-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-slate-300 pb-5 leading-relaxed">يمكنك الدراسة بالسرعة التي تناسبك. نوصي بمشاهدة محاضرة واحدة يومياً مع تخصيص 30 دقيقة للتطبيق العملي على الحساب التجريبي (Demo Account) لترسيخ المعلومة.</p>
+                    </div>
+                </div>
+
+                <!-- سؤال 3 -->
+                <div class="accordion-item glass-card rounded-2xl overflow-hidden">
+                    <button class="accordion-trigger w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-white/[0.02] transition">
+                        <span class="font-bold text-white text-base sm:text-lg">هل تنصحون بالتداول بأموال حقيقية فوراً؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-emerald-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-slate-300 pb-5 leading-relaxed">لا ننصح بذلك نهائياً قبل إنهاء المستويات الثلاثة والتدرب جيداً على حساب تجريبي لفترة كافية حتى تتقن خطة التداول وإدارة المخاطر.</p>
+                    </div>
+                </div>
+
+                <!-- سؤال 4 -->
+                <div class="accordion-item glass-card rounded-2xl overflow-hidden">
+                    <button class="accordion-trigger w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-white/[0.02] transition">
+                        <span class="font-bold text-white text-base sm:text-lg">هل تقدم TRADING BASICS توصيات أو إدارة محافظ؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-emerald-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-slate-300 pb-5 leading-relaxed">هدف TRADING BASICS الأساسي هو التعليم وبناء مهاراتك المستقلة في تحليل السوق واتخاذ قرارك بنفسك دون الاعتماد على أي شخص آخر.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== الفوتر (Footer) ==================== -->
+    <footer class="bg-navy-950 border-t border-white/10 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/5">
+                <!-- نبذة -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-400/25 border border-sky-300/30">
+                            <svg class="w-5 h-5 text-white drop-shadow-[0_0_8px_rgba(56,189,248,0.6)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-extrabold text-white" dir="ltr">TRADING <span class="text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)]">BASICS</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        منصة تعليمية عربية تهدف إلى تبسيط مفاهيم التداول والأسواق المالية بأسلوب عملي واحترافي مناسب للجميع.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#hero" class="hover:text-emerald-400 transition">الرئيسية</a></li>
+                        <li><a href="#curriculum" class="hover:text-emerald-400 transition">نظام المحاضرات</a></li>
+                        <li><a href="#live-market" class="hover:text-emerald-400 transition">السوق المباشر</a></li>
+                        <li><a href="#faq" class="hover:text-emerald-400 transition">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+
+                <!-- تواصل -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">ملاحظة لصاحب الموقع</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        يمكنك تعديل روابط فيديوهات المحاضرات (YouTube غير مدرج) واسم الأكاديمية وروابط التواصل مباشرة داخل ملف الكود بسهولة تامة.
+                    </p>
+                </div>
+            </div>
+
+            <!-- تحذير المخاطر -->
+            <div class="mt-8 p-5 rounded-2xl bg-sky-500/5 border border-sky-500/20 text-slate-300 text-xs sm:text-sm leading-relaxed">
+                <strong class="text-sky-400">تنويه تعليمي:</strong>
+                جميع المحتويات والشروحات المقدمة في منصة TRADING BASICS مخصصة للأغراض التعليمية والتدريبية فقط لتطوير مهاراتك في فهم الأسواق المالية، ولا تُعد توصية استثمارية أو نصيحة مالية مباشرة. يُنصح دائماً بالتطبيق العملي والتدريب الجيد والالتزام بقواعد إدارة المخاطر قبل اتخاذ أي قرارات في الأسواق الحقيقية.
+                <p class="mt-3" lang="en" dir="ltr"><strong class="text-sky-400">Educational Notice:</strong> Educational content only; not financial advice.</p>
+            </div>
+
+            <div class="mt-8 text-center text-xs text-slate-500">
+                © <span id="year">2026</span> TRADING BASICS — جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== نافذة مشاهدة المحاضرة (Video Modal) ==================== -->
+    <div id="lecture-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-navy-900 border border-white/10 rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl">
+            <!-- رأس النافذة -->
+            <div class="flex items-center justify-between p-5 sm:p-6 border-b border-white/10">
+                <div>
+                    <span id="modal-level" class="text-xs font-bold text-emerald-400">المستوى الأول</span>
+                    <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">عنوان المحاضرة</h3>
+                </div>
+                <button id="close-modal-btn" aria-label="إغلاق" class="p-2.5 rounded-xl bg-navy-800 text-slate-300 hover:text-white hover:bg-rose-500/20 hover:text-rose-400 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- مشغل الفيديو (مكان وضع رابط YouTube Unlisted) -->
+            <div class="p-5 sm:p-6">
+                <div id="modal-video-container" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-navy-950 border border-white/10 flex flex-col items-center justify-center text-center p-6">
+                    <!-- يظهر هنا الفيديو إذا كان هناك رابط، أو رسالة إرشادية -->
+                </div>
+
+                <!-- ملخص المحاضرة -->
+                <div class="mt-6 bg-navy-800/60 border border-white/5 rounded-2xl p-5">
+                    <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        ملخص ونقاط المحاضرة
+                    </h4>
+                    <p id="modal-summary" class="text-slate-300 text-sm leading-relaxed"></p>
+                </div>
+
+                <!-- أزرار التحكم بالمحاضرة -->
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button id="modal-complete-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2">
+                        <!-- يتغير النص والألوان ديناميكياً -->
+                    </button>
+                    <button id="modal-next-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-white/10 font-bold text-sm transition flex items-center justify-center gap-2">
+                        المحاضرة التالية
+                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة تسجيل الدخول والتحقق للأعضاء (Auth Modal) ==================== -->
+    <div id="auth-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="bg-navy-900 border border-white/10 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden relative">
+            <!-- إضاءة خلفية خفيفة -->
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- رأس النافذة -->
+            <div class="relative flex items-center justify-between px-6 pt-6 pb-4 border-b border-white/5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white">بوابة الأعضاء المعتمدين</h3>
+                        <p class="text-xs text-slate-400">TRADING BASICS Verification</p>
+                    </div>
+                </div>
+                <button id="close-auth-btn" aria-label="إغلاق" class="p-2 rounded-xl bg-navy-800 text-slate-400 hover:text-white hover:bg-rose-500/20 hover:text-rose-400 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- رسالة تنبيه داخلية -->
+            <div id="auth-notice" class="hidden mx-6 mt-4 px-4 py-3 rounded-xl text-xs font-bold border"></div>
+
+            <!-- التبويبات -->
+            <div class="relative grid grid-cols-3 gap-1 mx-6 mt-5 p-1 rounded-xl bg-navy-950 border border-white/5 text-xs font-bold">
+                <button type="button" data-auth-tab="login" class="auth-tab-btn py-2.5 rounded-lg transition bg-emerald-500 text-navy-950">تسجيل الدخول</button>
+                <button type="button" data-auth-tab="register" class="auth-tab-btn py-2.5 rounded-lg transition text-slate-400 hover:text-white">حساب جديد</button>
+                <button type="button" data-auth-tab="verify" class="auth-tab-btn py-2.5 rounded-lg transition text-slate-400 hover:text-white">التحقق</button>
+            </div>
+
+            <!-- محتوى النماذج -->
+            <div class="relative p-6">
+                <!-- نموذج 1: تسجيل الدخول -->
+                <form id="auth-login-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">البريد الإلكتروني</label>
+                        <input id="login-email" type="email" required placeholder="member@tradingbasics.com" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور</label>
+                        <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
+                        دخول إلى حسابي
+                    </button>
+                    <div class="relative flex items-center py-1">
+                        <div class="flex-grow border-t border-white/10"></div>
+                        <span class="flex-shrink mx-3 text-[11px] text-slate-500">أو للتجربة السريعة</span>
+                        <div class="flex-grow border-t border-white/10"></div>
+                    </div>
+                    <button type="button" id="demo-login-btn" class="w-full py-3 rounded-xl glass-card border border-gold-500/30 hover:border-gold-400 text-gold-400 font-bold text-xs transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        دخول تجريبي فوري كعضو معتمد
+                    </button>
+                </form>
+
+                <!-- نموذج 2: إنشاء حساب جديد -->
+                <form id="auth-register-form" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">الاسم الكامل</label>
+                        <input id="reg-name" type="text" required placeholder="مثال: أحمد محمد" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">البريد الإلكتروني</label>
+                        <input id="reg-email" type="email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور</label>
+                        <input id="reg-password" type="password" required minlength="6" placeholder="6 أحرف على الأقل" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
+                        إنشاء الحساب والانتقال للتحقق
+                    </button>
+                </form>
+
+                <!-- نموذج 3: التحقق من العضوية (OTP) -->
+                <form id="auth-verify-form" class="space-y-4 hidden">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 leading-relaxed text-center">
+                        أدخل رمز التحقق المكوّن من 6 أرقام لتفعيل عضويتك المعتمدة.<br>
+                        <span class="text-gold-400 font-bold">رمز التحقق التجريبي: 123456</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5 text-center">رمز التحقق (OTP)</label>
+                        <input id="verify-code" type="text" inputmode="numeric" maxlength="6" required placeholder="123456" dir="ltr" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-white/10 text-white text-center text-xl font-extrabold tracking-[0.4em] placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-gold-400 to-amber-500 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-extrabold text-sm shadow-lg shadow-gold-500/20 transition">
+                        تأكيد وتفعيل العضوية المعتمدة
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكتبة TradingView الرسمية -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+
+    <!-- ==================== كود JavaScript التفاعلي ==================== -->
+    <script>
+        /**
+         * بيانات المحاضرات:
+         * يمكنك استبدال youtubeEmbedUrl برابط التضمين الخاص بفيديوهاتك (Unlisted) على يوتيوب
+         * مثال: "https://www.youtube.com/embed/VIDEO_ID"
+         */
+        const lecturesData = [
+            // المستوى الأول: الأساسيات
+            {
+                id: 1,
+                level: 1,
+                levelName: "المستوى الأول: الأساسيات",
+                title: "مقدمة في عالم التداول وأسواق المال",
+                duration: "18 دقيقة",
+                desc: "تعرّف على مفهوم التداول، الفرق بين الأسهم والفوركس والعملات الرقمية والذهب.",
+                summary: "في هذه المحاضرة نشرح كيف تعمل الأسواق المالية، ومن هم اللاعبون الكبار في السوق (البنوك والمؤسسات)، وكيف يبدأ المبتدئ رحلته بشكل صحيح دون تشتت.",
+                youtubeEmbedUrl: ""
+            },
+            {
+                id: 2,
+                level: 1,
+                levelName: "المستوى الأول: الأساسيات",
+                title: "المصطلحات الأساسية للمتداول",
+                duration: "22 دقيقة",
+                desc: "شرح النقطة (Pip)، اللوت (Lot)، الرافعة المالية، والسبريد بأسلوب مبسط.",
+                summary: "ستتعلم كيفية حساب قيمة الربح والخسارة في الصفقة، وما هي الرافعة المالية وكيف تستخدمها بحذر لحماية حسابك من المرجنة.",
+                youtubeEmbedUrl: ""
+            },
+            {
+                id: 3,
+                level: 1,
+                levelName: "المستوى الأول: الأساسيات",
+                title: "شرح منصة TradingView وفتح حساب تجريبي",
+                duration: "25 دقيقة",
+                desc: "خطوة بخطوة لاستخدام الشارت، الأطر الزمنية، والأدوات الأساسية للرسم.",
+                summary: "تطبيق عملي مباشر على منصة TradingView لضبط الإعدادات وإضافة المؤشرات الأساسية ومراقبة الأسعار الحية.",
+                youtubeEmbedUrl: ""
+            },
+            {
+                id: 4,
+                level: 1,
+                levelName: "المستوى الأول: الأساسيات",
+                title: "أنواع الأوامر وتنفيذ الصفقات",
+                duration: "16 دقيقة",
+                desc: "الفرق بين أمر السوق والأوامر المعلقة، وكيفية وضع وقف الخسارة وجني الأرباح.",
+                summary: "شرح كامل لـ Buy Limit و Sell Limit و Buy Stop، وكيف تنفذ صفقتك بدقة مع تحديد Stop Loss و Take Profit مسبقاً.",
+                youtubeEmbedUrl: ""
+            },
+            // المستوى الثاني: التحليل الفني
+            {
+                id: 5,
+                level: 2,
+                levelName: "المستوى الثاني: التحليل الفني",
+                title: "قراءة الشموع اليابانية وأهم النماذج",
+                duration: "28 دقيقة",
+                desc: "كيف تحكي لك الشمعة اليابانية قصة الصراع بين المشترين والبائعين.",
+                summary: "نتناول تشريح الشمعة اليابانية وأقوى النماذج الانعكاسية مثل المطرقة (Hammer)، الابتلاع الشرائي والبيعي، ونجمة المساء والصباح.",
+                youtubeEmbedUrl: ""
+            },
+            {
+                id: 6,
+                level: 2,
+                levelName: "المستوى الثاني: التحليل الفني",
+                title: "تحديد الدعوم والمقاومات بدقة",
+                duration: "30 دقيقة",
+                desc: "استخراج المناطق القوية التي يرتد منها السعر وتجنب الكسر الكاذب.",
+                summary: "تعلم رسم مناطق العرض والطلب والدعوم والمقاومات على الفريمات الكبيرة، وكيف تتحول المقاومة إلى دعم بعد كسرها.",
+                youtubeEmbedUrl: ""
+            },
+            {
+                id: 7,
+                level: 2,
+                levelName: "المستوى الثاني: التحليل الفني",
+                title: "الاتجاهات (Trends) وخطوط الاتجاه",
+                duration: "24 دقيقة",
+                desc: "القاعدة الذهبية: الاتجاه صديقك، وكيف تحدد بداية ونهاية كل ترند.",
+                summary: "شرح القمم والقيعان الصاعدة والهابطة، وتطبيق عملي لرسم الترند لاين والقنوات السعرية واكتشاف تغير الاتجاه.",
+                youtubeEmbedUrl: ""
+            },
+            {
+                id: 8,
+                level: 2,
+                levelName: "المستوى الثاني: التحليل الفني",
+                title: "بناء استراتيجية تداول بسيطة ومربحة",
+                duration: "35 دقيقة",
+                desc: "دمج الترند والدعم والمقاومة مع الشموع اليابانية للدخول في صفقات عالية الاحتمالية.",
+                summary: "خطة دخول وخروج واضحة بشروط محددة (Checklist) تساعدك على اتخاذ قرارات موضوعية بعيداً عن العشوائية.",
+                youtubeEmbedUrl: ""
+            },
+            // المستوى الثالث: إدارة المخاطر وعلم نفس التداول
+            {
+                id: 9,
+                level: 3,
+                levelName: "المستوى الثالث: إدارة المخاطر",
+                title: "القواعد الذهبية لإدارة رأس المال",
+                duration: "26 دقيقة",
+                desc: "لماذا يخسر 90% من المتداولين رغم معرفتهم بالتحليل؟ وكيف تحمي حسابك.",
+                summary: "قاعدة المخاطرة بنسبة 1% إلى 2% في الصفقة الواحدة، وحساب حجم العقد (Lot Size) المناسب لحجم حسابك.",
+                youtubeEmbedUrl: ""
+            },
+            {
+                id: 10,
+                level: 3,
+                levelName: "المستوى الثالث: إدارة المخاطر",
+                title: "نسبة العائد إلى المخاطرة (Risk to Reward)",
+                duration: "20 دقيقة",
+                desc: "كيف تكون رابحاً في السوق حتى لو كانت نسبة نجاح صفقاتك 40% فقط.",
+                summary: "شرح رياضي مبسط لقوة نسبة 1:2 و 1:3، وكيف تحسب نقطة التعادل وتبني نمواً مستداماً للمحفظة.",
+                youtubeEmbedUrl: ""
+            },
+            {
+                id: 11,
+                level: 3,
+                levelName: "المستوى الثالث: إدارة المخاطر",
+                title: "علم نفس التداول والسيطرة على المشاعر",
+                duration: "27 دقيقة",
+                desc: "التغلب على الطمع والخوف والتداول الانتقامي بعد الخسارة.",
+                summary: "أسرار الانضباط النفسي للمتداولين المحترفين، وكيفية التعامل مع سلسلة الخسائر المتتالية دون تدمير الحساب.",
+                youtubeEmbedUrl: ""
+            },
+            {
+                id: 12,
+                level: 3,
+                levelName: "المستوى الثالث: إدارة المخاطر",
+                title: "إعداد يومية التداول وخطة العمل النهائية",
+                duration: "22 دقيقة",
+                desc: "كيفية تسجيل صفقاتك ومراجعتها أسبوعياً لتطوير أدائك باستمرار.",
+                summary: "خطتك العملية للانتقال من الحساب التجريبي إلى الحساب الحقيقي بثقة وهدوء، مع نصائح للاستمرارية.",
+                youtubeEmbedUrl: ""
+            }
+        ];
+
+        // حالة التطبيق
+        const STORAGE_KEY = 'trading_academy_completed_v1';
+        let completedLectures = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        let activeLevel = 'all';
+        let currentModalLectureId = null;
+
+        /**
+         * ==================== نظام المصادقة والتحقق (Auth System) ====================
+         * ملاحظة: هذا النظام يعمل حالياً بمحاكاة محلية عبر localStorage لتجربته فوراً.
+         * لربطه بقاعدة بيانات حقيقية مستقبلاً (مثل Firebase Authentication أو Supabase):
+         * 1. استبدل دوال register / login / verify باستدعاءات API أو Firebase SDK.
+         * 2. استخدم sendEmailVerification أو خدمة OTP لإرسال رمز التحقق الفعلي.
+         */
+        const AUTH_USER_KEY = 'trading_basics_current_user_v1';
+        const AUTH_USERS_DB_KEY = 'trading_basics_users_db_v1';
+        const DEMO_OTP_CODE = '123456';
+
+        let currentUser = JSON.parse(localStorage.getItem(AUTH_USER_KEY) || 'null');
+        let usersDB = JSON.parse(localStorage.getItem(AUTH_USERS_DB_KEY) || '[]');
+        let pendingVerifyEmail = null;
+
+        const authModal = document.getElementById('auth-modal');
+        const authNotice = document.getElementById('auth-notice');
+        const closeAuthBtn = document.getElementById('close-auth-btn');
+
+        function isVerifiedMember() {
+            return Boolean(currentUser && currentUser.verified);
+        }
+
+        function saveCurrentUser(user) {
+            currentUser = user;
+            if (user) {
+                localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+            } else {
+                localStorage.removeItem(AUTH_USER_KEY);
+            }
+            updateAuthUI();
+            renderLectures();
+        }
+
+        function showAuthNotice(message, type = 'info') {
+            const styles = {
+                info: 'bg-sky-500/10 border-sky-500/30 text-sky-300',
+                error: 'bg-rose-500/10 border-rose-500/30 text-rose-300',
+                success: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300',
+                warning: 'bg-gold-500/10 border-gold-500/30 text-gold-300'
+            };
+            authNotice.className = `mx-6 mt-4 px-4 py-3 rounded-xl text-xs font-bold border ${styles[type] || styles.info}`;
+            authNotice.textContent = message;
+            authNotice.classList.remove('hidden');
+        }
+
+        function hideAuthNotice() {
+            authNotice.classList.add('hidden');
+        }
+
+        function switchAuthTab(tabName) {
+            document.querySelectorAll('.auth-tab-btn').forEach(btn => {
+                if (btn.dataset.authTab === tabName) {
+                    btn.className = 'auth-tab-btn py-2.5 rounded-lg transition bg-emerald-500 text-navy-950';
+                } else {
+                    btn.className = 'auth-tab-btn py-2.5 rounded-lg transition text-slate-400 hover:text-white';
+                }
+            });
+            document.getElementById('auth-login-form').classList.toggle('hidden', tabName !== 'login');
+            document.getElementById('auth-register-form').classList.toggle('hidden', tabName !== 'register');
+            document.getElementById('auth-verify-form').classList.toggle('hidden', tabName !== 'verify');
+        }
+
+        window.openAuthModal = function(tabName = 'login', noticeMessage = '', noticeType = 'info') {
+            hideAuthNotice();
+            switchAuthTab(tabName);
+            if (noticeMessage) showAuthNotice(noticeMessage, noticeType);
+            authModal.classList.remove('hidden');
+            authModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        function closeAuthModal() {
+            authModal.classList.add('hidden');
+            authModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            hideAuthNotice();
+        }
+
+        window.logoutMember = function() {
+            saveCurrentUser(null);
+        };
+
+        function updateAuthUI() {
+            const desktopArea = document.getElementById('auth-navbar-area');
+            const mobileArea = document.getElementById('auth-mobile-area');
+            if (!desktopArea || !mobileArea) return;
+
+            if (isVerifiedMember()) {
+                const initial = (currentUser.name || 'ع').trim().charAt(0);
+                desktopArea.innerHTML = `
+                    <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-navy-800/90 border border-emerald-500/30">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-navy-950 font-black text-sm flex items-center justify-center">
+                            ${initial}
+                        </div>
+                        <div class="flex flex-col leading-tight">
+                            <span class="text-xs font-extrabold text-white">${currentUser.name}</span>
+                            <span class="text-[10px] font-bold text-emerald-400 flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                عضو معتمد
+                            </span>
+                        </div>
+                        <button onclick="logoutMember()" title="تسجيل الخروج" class="mr-1 p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                            </svg>
+                        </button>
+                    </div>`;
+                mobileArea.innerHTML = `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-navy-800 border border-emerald-500/30">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-500 text-navy-950 font-black flex items-center justify-center">${initial}</div>
+                            <div>
+                                <div class="text-sm font-bold text-white">${currentUser.name}</div>
+                                <div class="text-[11px] font-bold text-emerald-400">عضو معتمد ✓</div>
+                            </div>
+                        </div>
+                        <button onclick="logoutMember()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-xs font-bold">خروج</button>
+                    </div>`;
+            } else {
+                desktopArea.innerHTML = `
+                    <button onclick="openAuthModal('login')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-l from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition transform hover:-translate-y-0.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        تسجيل الدخول للأعضاء
+                    </button>`;
+                mobileArea.innerHTML = `
+                    <button onclick="mobileMenu.classList.add('hidden'); openAuthModal('login')" class="w-full text-center px-4 py-3 rounded-xl bg-emerald-500 text-navy-950 font-bold">
+                        تسجيل الدخول للأعضاء
+                    </button>`;
+            }
+        }
+
+        // أحداث نافذة المصادقة
+        document.querySelectorAll('.auth-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                hideAuthNotice();
+                switchAuthTab(btn.dataset.authTab);
+            });
+        });
+        closeAuthBtn.addEventListener('click', closeAuthModal);
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) closeAuthModal();
+        });
+
+        // تسجيل دخول تجريبي فوري
+        document.getElementById('demo-login-btn').addEventListener('click', () => {
+            saveCurrentUser({ name: 'عضو تجريبي', email: 'demo@tradingbasics.com', verified: true });
+            closeAuthModal();
+        });
+
+        // تسجيل الدخول
+        document.getElementById('auth-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const found = usersDB.find(u => u.email === email && u.password === password);
+
+            if (!found) {
+                showAuthNotice('بيانات الدخول غير صحيحة. يمكنك إنشاء حساب جديد أو استخدام زر الدخول التجريبي.', 'error');
+                return;
+            }
+            if (!found.verified) {
+                pendingVerifyEmail = found.email;
+                switchAuthTab('verify');
+                showAuthNotice('حسابك بانتظار التفعيل. أدخل رمز التحقق 123456 لإكمال الدخول.', 'warning');
+                return;
+            }
+            saveCurrentUser({ name: found.name, email: found.email, verified: true });
+            closeAuthModal();
+        });
+
+        // إنشاء حساب جديد
+        document.getElementById('auth-register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+
+            if (usersDB.some(u => u.email === email)) {
+                showAuthNotice('هذا البريد الإلكتروني مسجل بالفعل. قم بتسجيل الدخول.', 'warning');
+                return;
+            }
+            usersDB.push({ name, email, password, verified: false });
+            localStorage.setItem(AUTH_USERS_DB_KEY, JSON.stringify(usersDB));
+            pendingVerifyEmail = email;
+            switchAuthTab('verify');
+            showAuthNotice('تم إنشاء الحساب بنجاح! أدخل رمز التحقق التجريبي (123456) لتفعيل عضويتك.', 'success');
+        });
+
+        // التحقق من العضوية (OTP)
+        document.getElementById('auth-verify-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const code = document.getElementById('verify-code').value.trim();
+            if (code !== DEMO_OTP_CODE) {
+                showAuthNotice('رمز التحقق غير صحيح. الرمز التجريبي هو: 123456', 'error');
+                return;
+            }
+            if (pendingVerifyEmail) {
+                const idx = usersDB.findIndex(u => u.email === pendingVerifyEmail);
+                if (idx !== -1) {
+                    usersDB[idx].verified = true;
+                    localStorage.setItem(AUTH_USERS_DB_KEY, JSON.stringify(usersDB));
+                    saveCurrentUser({ name: usersDB[idx].name, email: usersDB[idx].email, verified: true });
+                } else {
+                    saveCurrentUser({ name: 'عضو معتمد', email: pendingVerifyEmail, verified: true });
+                }
+            } else {
+                saveCurrentUser({ name: 'عضو معتمد', email: 'member@tradingbasics.com', verified: true });
+            }
+            pendingVerifyEmail = null;
+            document.getElementById('verify-code').value = '';
+            closeAuthModal();
+        });
+
+        // تحديث سنة الحقوق
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ==================== قائمة الموبايل ====================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ==================== نظام المحاضرات والتقدم ====================
+        function saveProgress() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(completedLectures));
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const total = lecturesData.length;
+            const done = completedLectures.length;
+            const pct = Math.round((done / total) * 100);
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-text').textContent = `${pct}% (${done} / ${total})`;
+        }
+
+        function toggleComplete(lectureId) {
+            if (completedLectures.includes(lectureId)) {
+                completedLectures = completedLectures.filter(id => id !== lectureId);
+            } else {
+                completedLectures.push(lectureId);
+            }
+            saveProgress();
+            renderLectures();
+            if (currentModalLectureId === lectureId) {
+                updateModalCompleteButton(lectureId);
+            }
+        }
+
+        function renderLectures() {
+            const grid = document.getElementById('lectures-grid');
+            const filtered = activeLevel === 'all'
+                ? lecturesData
+                : lecturesData.filter(l => String(l.level) === String(activeLevel));
+
+            grid.innerHTML = filtered.map(lec => {
+                const isDone = completedLectures.includes(lec.id);
+                const levelBadgeColor = lec.level === 1
+                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20'
+                    : lec.level === 2
+                        ? 'bg-gold-500/15 text-gold-400 border-gold-500/20'
+                        : 'bg-sky-500/15 text-sky-400 border-sky-500/20';
+
+                return `
+                <article class="glass-card rounded-2xl p-6 flex flex-col h-full transition duration-300 hover:-translate-y-1 ${isDone ? 'border-emerald-500/40' : 'hover:border-white/20'}">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-lg text-[11px] font-bold border ${levelBadgeColor}">
+                            ${lec.levelName}
+                        </span>
+                        <span class="text-xs text-slate-400 font-semibold flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            ${lec.duration}
+                        </span>
+                    </div>
+
+                    <div class="flex items-start gap-3 mb-3">
+                        <span class="flex-shrink-0 w-9 h-9 rounded-xl bg-navy-950 border border-white/10 flex items-center justify-center text-sm font-extrabold ${isDone ? 'text-emerald-400 border-emerald-500/40' : 'text-white'}">
+                            ${String(lec.id).padStart(2, '0')}
+                        </span>
+                        <h3 class="text-lg font-extrabold text-white leading-snug">${lec.title}</h3>
+                    </div>
+
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6 flex-grow">${lec.desc}</p>
+
+                    <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/5">
+                        <button onclick="openLectureModal(${lec.id})" class="flex-1 py-2.5 px-4 rounded-xl ${isVerifiedMember() ? 'bg-emerald-500 hover:bg-emerald-400 text-navy-950' : 'bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/30'} font-bold text-sm transition flex items-center justify-center gap-2">
+                            ${isVerifiedMember()
+                                ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg> مشاهدة المحاضرة`
+                                : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg> للأعضاء المعتمدين`
+                            }
+                        </button>
+                        <button onclick="toggleComplete(${lec.id})" title="${isDone ? 'تم الإكمال - اضغط للإلغاء' : 'تحديد كمكتملة'}" class="p-2.5 rounded-xl border transition ${isDone ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400' : 'bg-navy-950 border-white/10 text-slate-400 hover:text-white hover:border-white/30'}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        // أزرار تصفية المستويات
+        document.querySelectorAll('.level-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.level-tab').forEach(b => {
+                    b.className = 'level-tab px-5 py-2.5 rounded-xl text-sm font-bold transition glass-card text-slate-300 hover:text-white';
+                });
+                btn.className = 'level-tab active px-5 py-2.5 rounded-xl text-sm font-bold transition bg-emerald-500 text-navy-950 shadow-lg shadow-emerald-500/20';
+                activeLevel = btn.dataset.level;
+                renderLectures();
+            });
+        });
+
+        // إعادة ضبط التقدم
+        document.getElementById('reset-progress-btn').addEventListener('click', () => {
+            completedLectures = [];
+            saveProgress();
+            renderLectures();
+        });
+
+        // ==================== نافذة مشاهدة المحاضرة (Modal) ====================
+        const modal = document.getElementById('lecture-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalCompleteBtn = document.getElementById('modal-complete-btn');
+        const modalNextBtn = document.getElementById('modal-next-btn');
+
+        function updateModalCompleteButton(lectureId) {
+            const isDone = completedLectures.includes(lectureId);
+            if (isDone) {
+                modalCompleteBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-emerald-500/20 border border-emerald-500 text-emerald-400';
+                modalCompleteBtn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> مكتملة (إلغاء التحديد)`;
+            } else {
+                modalCompleteBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-navy-950';
+                modalCompleteBtn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> تحديد كمكتملة`;
+            }
+        }
+
+        window.openLectureModal = function(lectureId) {
+            if (!isVerifiedMember()) {
+                openAuthModal('login', 'هذه المحاضرة مخصصة للأعضاء المعتمدين فقط. يُرجى تسجيل الدخول أو التحقق من عضويتك للمتابعة.', 'warning');
+                return;
+            }
+            const lec = lecturesData.find(l => l.id === lectureId);
+            if (!lec) return;
+            currentModalLectureId = lectureId;
+
+            document.getElementById('modal-level').textContent = lec.levelName;
+            document.getElementById('modal-title').textContent = `المحاضرة ${lec.id}: ${lec.title}`;
+            document.getElementById('modal-summary').textContent = lec.summary;
+
+            const videoContainer = document.getElementById('modal-video-container');
+            if (lec.youtubeEmbedUrl && lec.youtubeEmbedUrl.trim() !== '') {
+                videoContainer.innerHTML = `<iframe class="w-full h-full absolute inset-0" src="${lec.youtubeEmbedUrl}" title="${lec.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            } else {
+                videoContainer.innerHTML = `
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-white font-bold text-lg mb-2">مكان فيديو المحاضرة رقم ${lec.id}</h4>
+                    <p class="text-slate-400 text-sm max-w-md leading-relaxed">
+                        ارفع فيديو المحاضرة على قناتك في يوتيوب بخاصية <strong>غير مدرج (Unlisted)</strong>، ثم ضع رابط التضمين في خانة <code class="text-emerald-400 bg-navy-800 px-1.5 py-0.5 rounded">youtubeEmbedUrl</code> داخل ملف الكود ليظهر الفيديو هنا مباشرة.
+                    </p>
+                `;
+            }
+
+            updateModalCompleteButton(lectureId);
+
+            // إظهار أو إخفاء زر المحاضرة التالية
+            const hasNext = lecturesData.some(l => l.id === lectureId + 1);
+            modalNextBtn.style.display = hasNext ? 'flex' : 'none';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            document.getElementById('modal-video-container').innerHTML = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        modalCompleteBtn.addEventListener('click', () => {
+            if (currentModalLectureId) toggleComplete(currentModalLectureId);
+        });
+        modalNextBtn.addEventListener('click', () => {
+            if (currentModalLectureId && currentModalLectureId < lecturesData.length) {
+                openLectureModal(currentModalLectureId + 1);
+            }
+        });
+
+        // ==================== شارت TradingView المباشر ====================
+        function loadTradingViewChart(symbol) {
+            const container = document.getElementById('tv_chart_container');
+            container.innerHTML = '';
+            if (typeof TradingView === 'undefined') return;
+            new TradingView.widget({
+                autosize: true,
+                symbol: symbol,
+                interval: "60",
+                timezone: "Africa/Cairo",
+                theme: "dark",
+                style: "1",
+                locale: "ar_AE",
+                toolbar_bg: "#0a0f1f",
+                enable_publishing: false,
+                hide_side_toolbar: false,
+                allow_symbol_change: true,
+                container_id: "tv_chart_container",
+                backgroundColor: "#0a0f1f",
+                gridColor: "rgba(255, 255, 255, 0.05)"
+            });
+        }
+
+        document.querySelectorAll('.symbol-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.symbol-btn').forEach(b => {
+                    b.className = 'symbol-btn px-4 py-2.5 rounded-xl text-sm font-bold glass-card text-slate-300 hover:text-white transition';
+                });
+                btn.className = 'symbol-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-gold-500 text-navy-950 transition';
+                loadTradingViewChart(btn.dataset.symbol);
+            });
+        });
+
+        // ==================== الأسئلة الشائعة (Accordion) ====================
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // تهيئة الصفحة عند التحميل
+        window.addEventListener('load', () => {
+            updateAuthUI();
+            renderLectures();
+            updateProgressBar();
+            loadTradingViewChart('OANDA:XAUUSD');
+        });
+    </script>
+</body>
+</html>
